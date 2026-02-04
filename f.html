@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Online Cover Generator</title>
+<style>
+body{
+  background:#0f172a;
+  color:white;
+  font-family:Arial;
+  text-align:center;
+  padding:20px;
+}
+.container{
+  max-width:600px;
+  margin:auto;
+  background:#020617;
+  padding:20px;
+  border-radius:12px;
+}
+canvas{
+  width:100%;
+  border-radius:10px;
+  margin-top:10px;
+  background:#fff;
+}
+button{
+  margin-top:10px;
+  padding:10px 20px;
+  border:none;
+  border-radius:8px;
+  background:#22c55e;
+  color:black;
+  font-weight:bold;
+  cursor:pointer;
+}
+input{
+  margin-top:10px;
+}
+</style>
+</head>
+<body>
+
+<div class="container">
+<h2>📸 Online Cover Generator</h2>
+<p>Upload your photo 👇</p>
+
+<input type="file" id="upload" accept="image/*">
+<canvas id="canvas" width="800" height="800"></canvas>
+<br>
+<button onclick="download()">⬇ Download Cover</button>
+</div>
+
+<script>
+const canvas = document.getElementById("canvas");
+const ctx = canvas.getContext("2d");
+
+// Frame Image (fixed cover)
+const frame = new Image();
+frame.src = "frame.png"; 
+
+document.getElementById("upload").addEventListener("change", function(e){
+  const file = e.target.files[0];
+  if(!file) return;
+
+  const img = new Image();
+  img.onload = function(){
+    ctx.clearRect(0,0,canvas.width,canvas.height);
+
+    // User photo fit
+    ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+
+    // Frame overlay
+    ctx.drawImage(frame, 0, 0, canvas.width, canvas.height);
+  };
+  img.src = URL.createObjectURL(file);
+});
+
+function download(){
+  const link = document.createElement("a");
+  link.download = "cover.png";
+  link.href = canvas.toDataURL("image/png");
+  link.click();
+}
+</script>
+
+</body>
+</html>
